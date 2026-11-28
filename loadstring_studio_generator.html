@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090817">
+<title>Loadstring Studio — Generator</title>
+<style>
+:root{--bg:#090817;--panel:#121128;--panel2:#191735;--line:#302b58;--text:#f4f1ff;--muted:#aaa5c9;--purple:#9b72ff;--cyan:#48e4ff;--pink:#ff63c3;--green:#65f0b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#30205b 0,transparent 38%),radial-gradient(ellipse at 90% 20%,#122c50 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+header{position:sticky;top:0;z-index:5;background:#090817d9;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff18}
+.nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.4px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--purple),var(--cyan));display:grid;place-items:center;color:#090817;font-size:21px;box-shadow:0 0 25px #9b72ff66}
+.navright{display:flex;gap:8px;align-items:center}.pill{font-size:11px;color:var(--green);border:1px solid #65f0b055;padding:7px 10px;border-radius:30px;background:#65f0b010}
+.wrap{max-width:1180px;margin:30px auto;padding:0 20px 60px}.hero{text-align:center;margin:30px auto 28px;max-width:760px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2.5px;font-weight:800}.hero h1{font-size:clamp(32px,6vw,57px);line-height:1.04;margin:12px 0;background:linear-gradient(90deg,#fff,var(--cyan),#c29cff,var(--pink));background-size:250%;color:transparent;background-clip:text;animation:shine 7s linear infinite}.hero p{color:var(--muted);line-height:1.65;margin:0 auto;max-width:600px}@keyframes shine{to{background-position:250% center}}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);gap:18px;align-items:start}.panel{background:linear-gradient(150deg,#17152fef,#100f21f5);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 16px 55px #0005;position:relative;overflow:hidden}.panel:before{content:"";position:absolute;inset:0 20% auto;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.65}
+.panel h2{font-size:16px;margin:0 0 6px}.sub{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 17px}.field{margin:15px 0}.field label{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:750;margin-bottom:8px}.hint{font-size:10px;color:var(--muted);font-weight:500}
+input,textarea{width:100%;background:#090918;border:1px solid #39345f;color:var(--text);border-radius:12px;padding:13px 14px;outline:none;font:13px ui-monospace,Consolas,monospace;transition:.2s}input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #48e4ff15}textarea{min-height:230px;resize:vertical;line-height:1.55}#result{min-height:105px;color:#8fffd0}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.btn{border:1px solid #ffffff20;background:#242143;color:var(--text);padding:11px 15px;border-radius:11px;font-weight:800;font-size:12px;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:var(--cyan);filter:brightness(1.13)}.primary{background:linear-gradient(100deg,#865cff,#4c9dff);border:0;color:white;box-shadow:0 7px 25px #765cff40}.copy{background:linear-gradient(100deg,#087e71,#20b88c);border:0;color:white}.danger{background:#3a1d35;border-color:#7a315e}.status{display:none;margin-top:13px;padding:11px 13px;border-radius:11px;font-size:12px;line-height:1.5}.status.show{display:block}.status.info{background:#48e4ff12;border:1px solid #48e4ff44;color:#b8f5ff}.status.warn{background:#ffbd5912;border:1px solid #ffbd5955;color:#ffdda4}.status.good{background:#65f0b010;border:1px solid #65f0b055;color:#aaffd6}
+.side{display:grid;gap:18px}.assistant{display:flex;align-items:center;gap:13px}.bot{width:65px;height:65px;flex:none;border-radius:20px;background:linear-gradient(145deg,#a17bff,#42dff7);display:grid;place-items:center;font-size:33px;box-shadow:0 0 30px #8e6bff55;animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-7px) rotate(3deg)}}.bottext b{font-size:13px}.bottext p{font-size:11px;color:var(--muted);line-height:1.5;margin:5px 0 0}.bars{display:flex;gap:4px;margin-top:10px}.bars i{height:4px;flex:1;border-radius:5px;background:linear-gradient(90deg,var(--purple),var(--cyan));animation:pulse 1.2s ease-in-out infinite alternate}.bars i:nth-child(2){animation-delay:.2s}.bars i:nth-child(3){animation-delay:.4s}.bars i:nth-child(4){animation-delay:.6s}@keyframes pulse{to{opacity:.25;transform:scaleY(.5)}}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:#0b0a1b;border:1px solid #302b50;border-radius:13px;padding:13px}.stat strong{display:block;font-size:21px}.stat span{font-size:10px;color:var(--muted)}
+.history-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.history-list{display:grid;gap:8px;margin-top:13px}.history-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0b0a1b;border:1px solid #302b50;border-radius:12px;padding:11px}.history-item b{font-size:12px;display:block;overflow-wrap:anywhere}.history-item small{font-size:10px;color:var(--muted)}.mini{padding:8px 10px;font-size:10px;white-space:nowrap}.empty{font-size:12px;color:var(--muted);padding:14px;text-align:center;border:1px dashed #39345f;border-radius:12px}
+footer{text-align:center;color:#77718f;font-size:10px;margin:26px 0 0;line-height:1.7}.tag{display:inline-block;font-size:9px;padding:4px 7px;border-radius:6px;background:#ffffff0d;color:#c7c0e5}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.wrap{margin-top:15px}.hero{margin-top:22px}.panel{padding:16px}.nav{padding:12px 15px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand"><div class="logo">⚡</div><div>LOADSTRING <span style="color:var(--cyan)">STUDIO</span><div class="hint">SCRIPT GENERATOR V1.0</div></div></div><div class="navright"><span class="pill">● READY</span><span class="tag">NO ACCESS CODE</span></div></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">LUA TOOLKIT • SIMPLE • FAST</div><h1>Turn Your Script<br>Into Loadstring</h1><p>Tempel script, beri nama, masukkan URL RAW hosting, lalu buat format loadstring. Simpan hasil di riwayat agar bisa disalin kembali kapan saja.</p></section>
+<div class="layout">
+<section class="panel">
+<h2>✦ Generator Workspace</h2><p class="sub">Tidak ada password atau access key. Isi data di bawah untuk membuat hasil.</p>
+<div class="field"><label>Nama script <span class="hint">Contoh: Chatgptpro V13</span></label><input id="scriptName" maxlength="60" placeholder="Nama script kamu..."></div>
+<div class="field"><label>Tempel script Lua <span class="hint" id="charCount">0 karakter</span></label><textarea id="source" spellcheck="false" placeholder="-- Tempel script Lua kamu di sini...&#10;print('Hello world')"></textarea></div>
+<div class="field"><label>URL RAW hosting <span class="hint">Wajib untuk loadstring HttpGet</span></label><input id="rawUrl" type="url" placeholder="https://gist.githubusercontent.com/.../raw/script.lua"></div>
+<div class="actions"><button class="btn primary" id="generate">⚡ GENERATE</button><button class="btn" id="clear">BERSIHKAN</button><button class="btn" id="sample">ISI CONTOH</button></div>
+<div id="status" class="status"></div>
+<div class="field"><label>Hasil Loadstring <span class="hint">Siap disalin</span></label><textarea id="result" readonly placeholder="Hasil loadstring akan muncul di sini..."></textarea></div>
+<div class="actions"><button class="btn copy" id="copyResult">▣ COPY LOADSTRING</button><button class="btn" id="copyUrl">COPY RAW URL</button><button class="btn" id="saveResult">SIMPAN KE RIWAYAT</button></div>
+</section>
+<aside class="side">
+<section class="panel"><div class="assistant"><div class="bot">🤖</div><div class="bottext"><b>AI Assistant</b><p>Halo! Aku asisten visual generator. Aku bisa memberi petunjuk penggunaan, tetapi animasi ini bukan AI yang memeriksa atau memperbaiki kode.</p></div></div><div class="bars"><i></i><i></i><i></i><i></i></div></section>
+<section class="panel"><h2>▣ Dashboard</h2><p class="sub">Statistik generator di perangkat ini.</p><div class="statgrid"><div class="stat"><strong id="total">0</strong><span>HASIL TERSIMPAN</span></div><div class="stat"><strong id="chars">0</strong><span>KARAKTER SCRIPT</span></div></div></section>
+<section class="panel"><div class="history-head"><div><h2>◷ Riwayat Generator</h2><p class="sub" style="margin:5px 0 0">Bisa dibuka dan disalin ulang, termasuk setelah kolom dibersihkan.</p></div><button class="btn danger mini" id="deleteAll">HAPUS</button></div><div class="history-list" id="history"><div class="empty">Belum ada hasil tersimpan.</div></div></section>
+<section class="panel"><h2>ⓘ Cara kerja</h2><p class="sub" style="margin-bottom:0">HTML ini tidak mengunggah script ke internet secara otomatis. URL RAW harus berasal dari hosting yang kamu gunakan, misalnya GitHub Gist. Script yang hanya ditempel di kolom tidak otomatis berubah menjadi URL publik. Jangan masukkan token rahasia atau password ke website ini.</p></section>
+</aside>
+</div>
+<footer>LOADSTRING STUDIO • Data riwayat disimpan lokal di browser perangkat ini.<br>Gunakan hanya script yang kamu buat sendiri atau punya izin untuk digunakan.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='loadstring_studio_history_v1';
+let historyData=[];
+try{historyData=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(historyData))historyData=[]}catch(e){historyData=[]}
+function setStatus(msg,type='info'){const s=$('status');s.textContent=msg;s.className='status show '+type}
+function safeUrl(v){try{const u=new URL(v);return u.protocol==='https:'&&u.hostname.length>0}catch(e){return false}}
+function renderHistory(){
+ $('total').textContent=historyData.length;
+ $('history').innerHTML='';
+ if(!historyData.length){$('history').innerHTML='<div class="empty">Belum ada hasil tersimpan.</div>';return}
+ historyData.forEach((item,index)=>{
+  const el=document.createElement('div');el.className='history-item';
+  const info=document.createElement('div');const b=document.createElement('b');b.textContent=item.name;const sm=document.createElement('small');sm.textContent=new Date(item.time).toLocaleString('id-ID');info.append(b,sm);
+  const actions=document.createElement('div');actions.style.display='flex';actions.style.gap='5px';
+  const open=document.createElement('button');open.className='btn mini';open.textContent='BUKA';open.onclick=()=>{ $('scriptName').value=item.name;$('rawUrl').value=item.url;$('result').value=item.output;setStatus('Hasil dari riwayat berhasil dibuka.','good')};
+  const cp=document.createElement('button');cp.className='btn copy mini';cp.textContent='COPY';cp.onclick=()=>copyText(item.output);
+  actions.append(open,cp);el.append(info,actions);$('history').append(el);
+ });
+}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(historyData))}catch(e){setStatus('Penyimpanan browser penuh. Hapus beberapa riwayat.','warn')}renderHistory()}
+async function copyText(text){if(!text){setStatus('Belum ada hasil untuk disalin.','warn');return}try{await navigator.clipboard.writeText(text);setStatus('Berhasil disalin ke clipboard!','good')}catch(e){const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();document.execCommand('copy');t.remove();setStatus('Teks disalin.','good')}}
+$('source').addEventListener('input',()=>{$('charCount').textContent=$('source').value.length.toLocaleString('id-ID')+' karakter';$('chars').textContent=$('source').value.length.toLocaleString('id-ID')});
+$('generate').onclick=()=>{
+ const name=$('scriptName').value.trim()||'My Script';
+ const source=$('source').value.trim();
+ const url=$('rawUrl').value.trim();
+ if(!source){setStatus('Tempel script Lua terlebih dahulu.','warn');return}
+ if(!safeUrl(url)){setStatus('Masukkan URL RAW HTTPS yang valid. Generator tidak bisa meng-host script secara otomatis.','warn');return}
+ const escaped=url.replace(/\\/g,'\\\\').replace(/"/g,'\\"');
+ $('result').value='-- '+name.replace(/[\r\n]/g,' ')+'\nloadstring(game:HttpGet("'+escaped+'"))()';
+ setStatus('Loadstring berhasil dibuat dari URL RAW yang kamu masukkan. Pastikan URL tersebut benar-benar berisi file Lua mentah.','good');
+};
+$('copyResult').onclick=()=>copyText($('result').value);
+$('copyUrl').onclick=()=>copyText($('rawUrl').value);
+$('saveResult').onclick=()=>{
+ const output=$('result').value;if(!output){setStatus('Generate hasil terlebih dahulu.','warn');return}
+ const item={name:$('scriptName').value.trim()||'My Script',url:$('rawUrl').value.trim(),output,time:Date.now()};
+ historyData.unshift(item);historyData=historyData.slice(0,50);persist();setStatus('Hasil disimpan di riwayat perangkat ini.','good');
+};
+$('clear').onclick=()=>{$('scriptName').value='';$('source').value='';$('rawUrl').value='';$('result').value='';$('charCount').textContent='0 karakter';$('chars').textContent='0';setStatus('Kolom dibersihkan. Riwayat tersimpan tidak ikut terhapus.','info')};
+$('sample').onclick=()=>{$('scriptName').value='Chatgptpro V13';$('source').value='-- Contoh script milik sendiri\\nprint("Hello from Lua")';$('rawUrl').value='https://gist.githubusercontent.com/ScriptHub927/fe11215374da00c0edbf2f4b01eea86d/raw/Chatgptpro_v13.lua';$('source').dispatchEvent(new Event('input'));setStatus('Contoh dimasukkan. Tekan GENERATE untuk melihat formatnya.','info')};
+$('deleteAll').onclick=()=>{if(confirm('Hapus semua riwayat yang tersimpan di browser ini?')){historyData=[];persist();setStatus('Riwayat dihapus.','info')}};
+renderHistory();
+</script>
+</body></html>
